@@ -54,6 +54,30 @@ RSpec.describe OPDS::Feed do
     end
   end
 
+  describe 'between OPDS 1.2 and 2.0' do
+    it 'keeps a Page Streaming feed through JSON and back to Atom, but for what OPDS 2.0 has no place for' do
+      feed  = described_class.from_atom fixture('opds1/pse-spec-feed.xml')
+      again = described_class.from_atom described_class.from_json(feed.to_json).to_atom
+
+      expect(again.publications).to eq feed.publications
+      expect(again.links).to eq feed.links
+      expect(again.title).to eq feed.title
+      expect(again.updated).to eq feed.updated
+      expect(again.identifier).to eq '/opds-comics/recent'
+    end
+
+    it 'keeps an OPDS 2.0 navigation feed through Atom and back to JSON, each link without a rel given "subsection"' do
+      feed  = described_class.from_json fixture('opds2/test-catalog-navigation.json')
+      again = described_class.from_json described_class.from_atom(feed.to_atom).to_json
+
+      expect(again.links).to eq feed.links
+      expect(again.navigation.map(&:href)).to eq feed.navigation.map(&:href)
+      expected_rels = feed.navigation.map { it.rels.empty? ? ['subsection'] : it.rels }
+
+      expect(again.navigation.map(&:rels)).to eq expected_rels
+    end
+  end
+
   describe '#kind' do
     it 'is :acquisition with publications' do
       feed = described_class.new title: 'Recent', publications: [OPDS::Publication.new(title: 'Moby-Dick')]
