@@ -6,6 +6,7 @@ require 'nokogiri'
 require 'time'
 
 require_relative 'contributor'
+require_relative 'document_format'
 require_relative 'errors'
 require_relative 'facet_group'
 require_relative 'feed/version'
@@ -88,6 +89,15 @@ module OPDS
 
     # Reads an OPDS 2.0 JSON feed. Raises ParseError when it isn't one.
     def self.from_json(json) = JSON::FeedReader.new(json).feed
+
+    # Reads an OPDS 1.2 Atom feed or an OPDS 2.0 JSON feed, whichever it is. Raises ParseError when it's neither.
+    def self.parse text
+      case DocumentFormat.new(text).name
+      when :atom then from_atom text
+      when :json then from_json text
+      else raise ParseError, 'The document is neither XML nor JSON'
+      end
+    end
 
     # :acquisition when it has publications, else :navigation
     def kind = publications.empty? ? :navigation : :acquisition

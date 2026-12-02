@@ -24,6 +24,20 @@ RSpec.describe OPDS::Feed do
     end
   end
 
+  describe '.parse' do
+    it 'reads an OPDS 1.2 Atom feed' do
+      expect(described_class.parse(fixture('opds1/lanraragi-page-2.xml')).title).to eq 'LANraragi Demo'
+    end
+
+    it 'reads an OPDS 2.0 JSON feed' do
+      expect(described_class.parse(fixture('opds2/feedbooks-catalog.json')).title).to eq 'Cantook Market'
+    end
+
+    it 'raises a ParseError for anything else' do
+      expect { described_class.parse('Not Found') }.to raise_error OPDS::ParseError
+    end
+  end
+
   describe '#kind' do
     it 'is :acquisition with publications' do
       feed = described_class.new title: 'Recent', publications: [OPDS::Publication.new(title: 'Moby-Dick')]
