@@ -33,6 +33,7 @@ require_relative 'json/document'
 require_relative 'json/feed_reader'
 require_relative 'json/link_reader'
 require_relative 'json/publication_object_reader'
+require_relative 'json/publication_reader'
 require_relative 'json/values'
 
 module OPDS

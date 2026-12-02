@@ -48,6 +48,9 @@ module OPDS
     # Reads an OPDS 1.2 entry document. Raises ParseError when it isn't one.
     def self.from_atom(xml) = Atom::PublicationReader.new(xml).publication
 
+    # Reads an OPDS 2.0 publication document. Raises ParseError when it isn't one.
+    def self.from_json(json) = JSON::PublicationReader.new(json).publication
+
     def acquisition_links = links.select(&:acquisition?)
 
     # The first Page Streaming link

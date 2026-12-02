@@ -20,6 +20,14 @@ RSpec.describe OPDS::Publication do
     end
   end
 
+  describe '.from_json' do
+    it 'reads an OPDS 2.0 publication document' do
+      publication = described_class.from_json fixture('opds2/spec-publication.json')
+
+      expect(publication.title).to eq 'A Journey into the Center of the Earth'
+    end
+  end
+
   describe '#acquisition_links' do
     it 'is its acquisition links' do
       publication = described_class.new title: 'Fate GO MEMO 3', links: [alternate, download, stream]
