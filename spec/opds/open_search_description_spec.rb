@@ -59,6 +59,16 @@ RSpec.describe OPDS::OpenSearchDescription do
     end
   end
 
+  describe '#atom_url' do
+    it 'prefers an Atom URL with the OPDS catalog profile, whatever its kind, to plain Atom' do
+      plain   = OPDS::OpenSearchURL.new type: 'application/atom+xml', template: '/atom?q={searchTerms}'
+      catalog = OPDS::OpenSearchURL.new type: 'application/atom+xml;profile=opds-catalog', template: '/opds?q={searchTerms}'
+
+      expect(described_class.new(short_name: 'Comics', urls: [plain, catalog]).atom_url).to eq catalog
+      expect(described_class.new(short_name: 'Comics', urls: [plain]).atom_url).to eq plain
+    end
+  end
+
   describe '#to_xml' do
     it 'writes an OpenSearch description' do
       description = described_class.from_xml fixture('opensearch/standard-ebooks.xml')

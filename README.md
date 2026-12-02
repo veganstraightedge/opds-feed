@@ -107,7 +107,7 @@ description.atom_url.search_href(terms: 'jules verne', count: 12)
 # "https://standardebooks.org/feeds/opds/all?query=jules%20verne&per-page=12&page=1"
 ```
 
-`atom_url` is the URL for OPDS acquisition feeds, else for any Atom feed. `url_for(type)` finds another. Parameters not given are left empty, but a required `startPage` or `startIndex` is 1.
+`atom_url` is the URL for OPDS catalog feeds, else for any Atom feed. `url_for(type)` finds another. Parameters not given are left empty, but a required `startPage` or `startIndex` is 1.
 
 ## Development
 

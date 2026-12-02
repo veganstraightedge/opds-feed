@@ -30,9 +30,11 @@ module OPDS
     # The first Url with exactly that type
     def url_for(type) = urls.find { it.type == type }
 
-    # The Url for OPDS acquisition feeds, else the first for any Atom feed
+    # The first Url for Atom with the OPDS catalog profile, else the first for any Atom feed
     def atom_url
-      url_for(MediaType::ACQUISITION_FEED) || urls.find { it.type.to_s.start_with? 'application/atom+xml' }
+      atom_urls = urls.select { it.type.to_s.start_with? 'application/atom+xml' }
+
+      atom_urls.find { it.type.include? 'profile=opds-catalog' } || atom_urls.first
     end
 
     def to_h
