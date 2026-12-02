@@ -26,6 +26,7 @@ require_relative 'atom/entry_reader'
 require_relative 'atom/feed_reader'
 require_relative 'atom/link_reader'
 require_relative 'atom/node'
+require_relative 'atom/publication_reader'
 
 module OPDS
   # An OPDS catalog feed, read from or written to OPDS 1.2 (Atom) or OPDS 2.0 (JSON)
