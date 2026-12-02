@@ -11,10 +11,10 @@ module OPDS
         end
       end
 
-      # A string, or a language map's English value (else its first), without its surrounding whitespace,
-      # or nil when it's blank
+      # A string, or a language map's English value (else the value of its alphabetically first language, as
+      # OPDS.swift reads it), without its surrounding whitespace, or nil when it's blank
       def self.localized value
-        text = value.is_a?(Hash) ? value.fetch('en') { value.values.first } : value
+        text = value.is_a?(Hash) ? value.fetch('en') { value[value.keys.min] } : value
 
         Text.present text
       end
