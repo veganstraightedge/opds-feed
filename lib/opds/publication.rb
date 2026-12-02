@@ -54,6 +54,9 @@ module OPDS
     # The publication as an OPDS 1.2 entry document, pretty-printed UTF-8 XML
     def to_atom = Atom::PublicationWriter.new(self).to_s
 
+    # The publication as an OPDS 2.0 publication document, pretty-printed JSON
+    def to_json(*) = JSON::PublicationWriter.new(self).to_s
+
     def acquisition_links = links.select(&:acquisition?)
 
     # The first Page Streaming link
