@@ -9,13 +9,17 @@ module OPDS
       def feed
         Feed.new title:,
                  authors:,
-                 icon:       node.text_at('atom:icon'),
-                 identifier: node.text_at('atom:id'),
-                 links:,
+                 facet_groups:,
+                 icon:            node.text_at('atom:icon'),
+                 identifier:      node.text_at('atom:id'),
+                 items_per_page:  node.integer(node.text_at('opensearch:itemsPerPage')),
+                 links:           all_links.reject { facet? it },
                  navigation:,
+                 number_of_items: node.integer(node.text_at('opensearch:totalResults')),
                  publications:,
-                 subtitle:  node.text_at('atom:subtitle'),
-                 updated:    Timestamp.parse(node.text_at('atom:updated'))
+                 start_index:     node.integer(node.text_at('opensearch:startIndex')),
+                 subtitle:        node.text_at('atom:subtitle'),
+                 updated:         Timestamp.parse(node.text_at('atom:updated'))
       end
 
       private
@@ -42,7 +46,17 @@ module OPDS
         end
       end
 
-      def links = node.all('atom:link').map { LinkReader.new(it).link }
+      def all_links = @all_links ||= node.all('atom:link').map { LinkReader.new(it).link }
+
+      def facet?(link) = link.rel?(Relation::FACET)
+
+      # Facet links grouped by opds:facetGroup, in the order each group first appears.
+      # Facets without a group are in a group titled "".
+      def facet_groups
+        all_links.select { facet? it }
+                 .group_by { it.facet_group.to_s }
+                 .map { |title, links| FacetGroup.new title:, links: }
+      end
 
       def entries = node.all('atom:entry').map { EntryReader.new it }
 
