@@ -1,0 +1,53 @@
+module OPDS
+  # An OpenSearch 1.1 description document, which an OPDS 1.2 feed's search link leads to
+  class OpenSearchDescription
+    attr_reader :description, :developer, :images, :input_encoding, :language, :output_encoding, :short_name, :urls
+
+    def initialize short_name:,
+                   description: nil,
+                   developer: nil,
+                   images: [],
+                   input_encoding: nil,
+                   language: nil,
+                   output_encoding: nil,
+                   urls: []
+      @description     = description
+      @developer       = developer
+      @images          = images
+      @input_encoding  = input_encoding
+      @language        = language
+      @output_encoding = output_encoding
+      @short_name      = short_name
+      @urls            = urls
+    end
+
+    # Reads an OpenSearch description. Raises ParseError when it isn't one.
+    def self.from_xml(xml) = OpenSearch::DescriptionReader.new(xml).description
+
+    # The first Url with exactly that type
+    def url_for(type) = urls.find { it.type == type }
+
+    # The Url for OPDS acquisition feeds, else the first for any Atom feed
+    def atom_url
+      url_for(MediaType::ACQUISITION_FEED) || urls.find { it.type.to_s.start_with? 'application/atom+xml' }
+    end
+
+    def to_h
+      {
+        description:,
+        developer:,
+        images:          images.map(&:to_h),
+        input_encoding:,
+        language:,
+        output_encoding:,
+        short_name:,
+        urls:            urls.map(&:to_h)
+      }
+    end
+
+    def ==(other) = other.instance_of?(self.class) && other.to_h == to_h
+    alias eql? ==
+
+    def hash = [self.class, to_h].hash
+  end
+end

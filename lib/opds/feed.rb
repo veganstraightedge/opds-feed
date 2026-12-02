@@ -15,6 +15,8 @@ require_relative 'group'
 require_relative 'indirect_acquisition'
 require_relative 'link'
 require_relative 'media_type'
+require_relative 'open_search_description'
+require_relative 'open_search_image'
 require_relative 'open_search_template'
 require_relative 'open_search_url'
 require_relative 'page_stream'
@@ -39,6 +41,8 @@ require_relative 'json/link_reader'
 require_relative 'json/publication_object_reader'
 require_relative 'json/publication_reader'
 require_relative 'json/values'
+
+require_relative 'open_search/description_reader'
 
 module OPDS
   # An OPDS catalog feed, read from or written to OPDS 1.2 (Atom) or OPDS 2.0 (JSON)
