@@ -17,7 +17,7 @@ module OPDS
           rel:        rel,
           type:       link.type,
           title:      link.title,
-          templated:  (true if link.templated?),
+          templated:  (true if link.templated? || link.rel?(Relation::PAGE_STREAM)),
           height:     link.height,
           width:      link.width,
           properties: (properties unless properties.empty?)

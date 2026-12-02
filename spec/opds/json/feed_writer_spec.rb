@@ -65,7 +65,10 @@ RSpec.describe OPDS::JSON::FeedWriter do
       stream = json['publications'].first['links'].find { it['rel'] == OPDS::Relation::PAGE_STREAM }
 
       expect(stream['properties']).to eq 'pse:count' => 30, 'pse:lastRead' => 21
-      expect(written.publications.first.page_stream_link).to eq feed.publications.first.page_stream_link
+      expect(stream['templated']).to be true
+      page_stream = feed.publications.first.page_stream_link.page_stream
+
+      expect(written.publications.first.page_stream_link.page_stream).to eq page_stream
     end
 
     it 'writes acquisition relations as OPDS 2.0 short names' do
