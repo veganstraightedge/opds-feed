@@ -2,8 +2,8 @@ module OPDS
   module Atom
     # Reads an atom:entry: a publication when it has an acquisition or Page Streaming link, else a navigation link
     class EntryReader
-      # The types of links to other feeds, for a navigation entry's link
-      FEED_TYPES = ['application/atom+xml', MediaType::OPDS_JSON].freeze
+      # The types of links to Atom documents, for a navigation entry's link, as OPDS.swift picks it
+      FEED_TYPES = ['application/atom+xml'].freeze
 
       def initialize node
         @node = node
@@ -11,7 +11,8 @@ module OPDS
 
       def publication? = links.any? { it.acquisition? || it.rel?(Relation::PAGE_STREAM) }
 
-      # The entry as a Link to another feed: its first link to a feed (else its first link), titled as the entry is.
+      # The entry as a Link to another feed: its first link to an Atom document (else its first link), titled as the
+      # entry is.
       # The entry's content and summary are left out. Nil when the entry has no links.
       def navigation_link
         link_node = link_nodes.find { feed_type? it.attribute('type') } || link_nodes.first
