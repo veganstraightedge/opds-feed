@@ -146,6 +146,7 @@ RSpec.describe OPDS::Atom::FeedReader do
 
       expect(link.type).to eq 'image/jpeg'
       expect(link.page_stream).to eq OPDS::PageStream.new(count: 30, last_read: 21)
+      expect(link).to be_templated
       expect(link.page_href(page_number: 0)).to eq '/api/opds/fa74bc15e7dd2b6ec0dc2e10cc7cd4942867318a/pse?page=0'
     end
 

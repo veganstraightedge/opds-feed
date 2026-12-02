@@ -9,6 +9,7 @@ module OPDS
         @title = title
       end
 
+      # A Page Streaming link is templated, so it reads the same as from OPDS 2.0 JSON
       def link
         Link.new href:                  node.attribute('href').to_s,
                  active_facet:          node.namespaced_attribute('activeFacet', namespace: OPDS_CATALOG) == 'true',
@@ -18,6 +19,7 @@ module OPDS
                  page_stream:,
                  prices:,
                  rels:,
+                 templated:             rels.include?(Relation::PAGE_STREAM),
                  title:                 @title || node.attribute('title'),
                  type:                  node.attribute('type')
       end
