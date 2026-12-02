@@ -41,9 +41,13 @@ require_relative 'atom/publication_writer'
 
 require_relative 'json/document'
 require_relative 'json/feed_reader'
+require_relative 'json/feed_writer'
 require_relative 'json/link_reader'
+require_relative 'json/link_writer'
 require_relative 'json/publication_object_reader'
+require_relative 'json/publication_object_writer'
 require_relative 'json/publication_reader'
+require_relative 'json/publication_writer'
 require_relative 'json/values'
 
 require_relative 'open_search/description_reader'
@@ -112,6 +116,9 @@ module OPDS
 
     # The feed as an OPDS 1.2 Atom feed, pretty-printed UTF-8 XML
     def to_atom = Atom::FeedWriter.new(self).to_s
+
+    # The feed as an OPDS 2.0 JSON feed, pretty-printed
+    def to_json(*) = JSON::FeedWriter.new(self).to_s
 
     # :acquisition when it has publications, else :navigation
     def kind = publications.empty? ? :navigation : :acquisition
