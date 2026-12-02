@@ -28,6 +28,11 @@ module OPDS
 
       attr_reader :publication
 
+      # The publication's identifier, else its self link's href, else its title, as Atom requires an id
+      def identifier
+        publication.identifier || publication.links.find { it.rel? 'self' }&.href || publication.title
+      end
+
       # An image's rels, or the image rel when it has neither OPDS image rel, as OPDS 2.0 images often don't,
       # so it's read back as an image
       def image_rels image
@@ -39,7 +44,7 @@ module OPDS
       def write_metadata xml
         xml.title publication.title
         xml.subtitle publication.subtitle if publication.subtitle
-        xml.id_ publication.identifier if publication.identifier
+        xml.id_ identifier
         xml.updated Timestamp.format(publication.updated) if publication.updated
       end
 

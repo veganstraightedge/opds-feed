@@ -8,6 +8,15 @@ RSpec.describe OPDS::Atom::PublicationWriter do
     end
   end
 
+  it "is identified by the publication's identifier, else its self link's href, else its title" do
+    self_link     = OPDS::Link.new href: '/entries/1.xml', rels: ['self']
+    with_self     = OPDS::Publication.new title: 'A', links: [self_link]
+    without_links = OPDS::Publication.new title: 'Moby-Dick'
+
+    expect(OPDS::Publication.from_atom(described_class.new(with_self).to_s).identifier).to eq '/entries/1.xml'
+    expect(OPDS::Publication.from_atom(described_class.new(without_links).to_s).identifier).to eq 'Moby-Dick'
+  end
+
   it 'writes an entry document declaring every namespace' do
     publication = OPDS::Publication.new title: 'Moby-Dick'
     document    = Nokogiri::XML described_class.new(publication).to_s
