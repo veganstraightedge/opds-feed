@@ -185,5 +185,13 @@ RSpec.describe OPDS::JSON::FeedReader do
     it 'raises a ParseError for a feed without a title' do
       expect { described_class.new('{"metadata": {}, "links": []}').feed }.to raise_error OPDS::ParseError, /title/
     end
+
+    it 'raises a ParseError for a group or facet without a title' do
+      group = '{"metadata": {"title": "A"}, "groups": [{"metadata": {}, "navigation": []}]}'
+      facet = '{"metadata": {"title": "A"}, "facets": [{"metadata": {}, "links": []}]}'
+
+      expect { described_class.new(group).feed }.to raise_error OPDS::ParseError, /title/
+      expect { described_class.new(facet).feed }.to raise_error OPDS::ParseError, /title/
+    end
   end
 end

@@ -40,7 +40,7 @@ module OPDS
         Values.list(object['groups']).map do |group|
           metadata = metadata_of group
 
-          Group.new title:           Values.localized(metadata['title']).to_s,
+          Group.new title:           Values.localized(metadata['title']) || raise(ParseError, 'A group has no title'),
                     links:           links(group),
                     navigation:      navigation(group),
                     number_of_items: Values.integer(metadata['numberOfItems']),
@@ -51,7 +51,7 @@ module OPDS
       # Facets, each link active when its rels include "self"
       def facet_groups
         Values.list(object['facets']).map do |facet|
-          FacetGroup.new title: Values.localized(metadata_of(facet)['title']).to_s,
+          FacetGroup.new title: Values.localized(metadata_of(facet)['title']) || raise(ParseError, 'A facet has no title'),
                          links: Values.list(facet['links']).map { LinkReader.new(it, facet: true).link }
         end
       end
