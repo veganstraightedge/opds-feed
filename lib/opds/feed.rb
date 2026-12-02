@@ -1,5 +1,7 @@
 require 'addressable/template'
 require 'bigdecimal'
+require 'date'
+require 'time'
 
 require_relative 'contributor'
 require_relative 'errors'
@@ -15,6 +17,7 @@ require_relative 'publication'
 require_relative 'relation'
 require_relative 'series'
 require_relative 'subject'
+require_relative 'timestamp'
 
 module OPDS
   # An OPDS catalog feed, read from or written to OPDS 1.2 (Atom) or OPDS 2.0 (JSON)
