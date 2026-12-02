@@ -18,3 +18,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `OPDS::Link`: an href with its `rels`, `type`, `title`, size, item `count`, facet, `prices`, `indirect_acquisitions` and `page_stream`, with `rel`, `rel?` and `acquisition?`
 - `OPDS::Link#page_href(page_number:, max_width:)`: a Page Streaming page's href, with `{pageNumber}` and `{maxWidth}` replaced, percent-encoded braces too
 - `OPDS::Link#expand(**variables)`: an OPDS 2.0 templated href expanded as RFC 6570 says, such as a search link
+- `OPDS::Contributor`: an author or another contributor's `name`, `sort_as`, `identifier`, `uri` and `role`
+- `OPDS::Subject`: what a publication is about: a `name`, `code` and `scheme`
+- `OPDS::Series`: a series a publication belongs to: a `name`, `position` and `uri`
