@@ -12,6 +12,12 @@ RSpec.describe OPDS::Feed do
     end
   end
 
+  describe '.from_atom' do
+    it 'reads an OPDS 1.2 Atom feed' do
+      expect(described_class.from_atom(fixture('opds1/cops-navigation.xml')).title).to eq 'COPS demo'
+    end
+  end
+
   describe '#kind' do
     it 'is :acquisition with publications' do
       feed = described_class.new title: 'Recent', publications: [OPDS::Publication.new(title: 'Moby-Dick')]

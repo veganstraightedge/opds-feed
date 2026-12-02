@@ -25,3 +25,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `OPDS::Group`: an OPDS 2.0 group's `title`, `number_of_items`, `links`, `navigation` and `publications`
 - `OPDS::FacetGroup`: a facet group's `title` and `links`, with its `active_link`
 - `OPDS::Feed`: a feed's metadata, `links`, `navigation`, `publications`, `groups`, `facet_groups` and pagination, with its `kind` and its links by relation, such as `next_link` and `search_link`
+- `OPDS::Feed.from_atom(xml)`: reads an OPDS 1.2 Atom feed: its metadata, links, and each entry without an acquisition or Page Streaming link as a navigation link, titled as the entry is. Raises `OPDS::ParseError` for XML that isn't valid, isn't an Atom feed, or has no title

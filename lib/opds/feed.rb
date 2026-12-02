@@ -1,6 +1,7 @@
 require 'addressable/template'
 require 'bigdecimal'
 require 'date'
+require 'nokogiri'
 require 'time'
 
 require_relative 'contributor'
@@ -18,6 +19,13 @@ require_relative 'relation'
 require_relative 'series'
 require_relative 'subject'
 require_relative 'timestamp'
+require_relative 'xml_document'
+
+require_relative 'atom/namespaces'
+require_relative 'atom/entry_reader'
+require_relative 'atom/feed_reader'
+require_relative 'atom/link_reader'
+require_relative 'atom/node'
 
 module OPDS
   # An OPDS catalog feed, read from or written to OPDS 1.2 (Atom) or OPDS 2.0 (JSON)
@@ -65,6 +73,9 @@ module OPDS
       @title           = title
       @updated         = updated
     end
+
+    # Reads an OPDS 1.2 Atom feed. Raises ParseError when it isn't one.
+    def self.from_atom(xml) = Atom::FeedReader.new(xml).feed
 
     # :acquisition when it has publications, else :navigation
     def kind = publications.empty? ? :navigation : :acquisition
