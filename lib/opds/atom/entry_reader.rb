@@ -85,15 +85,9 @@ module OPDS
           next unless name
 
           Series.new name:,
-                     position: number(series.namespaced_attribute('position', namespace:)),
+                     position: Text.number(series.namespaced_attribute('position', namespace:)),
                      uri:      series.namespaced_attribute('url', namespace:)
         end
-      end
-
-      def number text
-        return unless text
-
-        Integer(text, 10, exception: false) || Float(text, exception: false)
       end
 
       def feed_type?(type) = type && FEED_TYPES.any? { type.start_with? it }

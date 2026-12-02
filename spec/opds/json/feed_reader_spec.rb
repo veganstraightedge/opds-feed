@@ -152,6 +152,16 @@ RSpec.describe OPDS::JSON::FeedReader do
       expect(feed.facet_groups.last.active_link.title).to eq 'English'
     end
 
+    it 'reads a series position written as a string as a number' do
+      publication = feed.publications.find { it.title == 'Broken Bond' }
+
+      expect(publication.series).to eq [
+        OPDS::Series.new(name:     'Carrie Verne',
+                         position: 3,
+                         uri:      'https://catalog.feedbooks.com/series/177192.json?languages=en')
+      ]
+    end
+
     it "reads a publication's narrator, publisher object and modified time with an offset" do
       publication = feed.publications.first
 

@@ -11,5 +11,15 @@ module OPDS
       stripped = text.gsub SURROUNDING_WHITESPACE, ''
       stripped unless stripped.empty?
     end
+
+    # A number as given, or read from a string as an Integer, else a Float, such as a series position. Else nil.
+    def self.number value
+      return value if value.is_a? Numeric
+
+      text = present value
+      return unless text
+
+      Integer(text, 10, exception: false) || Float(text, exception: false)
+    end
   end
 end

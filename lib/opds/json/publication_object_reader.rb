@@ -96,9 +96,10 @@ module OPDS
         name = text series['name']
         return unless name
 
-        position = series['position']
+        # A number, or a numeric string as Feedbooks writes it
+        position = Text.number series['position']
 
-        Series.new name:, position: (position if position.is_a? Numeric), uri: Values.first_href(series)
+        Series.new name:, position:, uri: Values.first_href(series)
       end
     end
   end

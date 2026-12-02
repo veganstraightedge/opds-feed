@@ -22,6 +22,7 @@
 - **OpenSearch `Query` elements and `SyndicationRight` are ignored.** A description without a `ShortName` raises `OPDS::ParseError`.
 - **Text is trimmed.** Every text value read, in either format, has its surrounding whitespace removed (Unicode whitespace, such as a no-break space, as OPDS.swift does), and whitespace-only values are blank. HTML and XHTML content is read as its text content: markup inside `type="xhtml"` (or COPS' unescaped `type="text/html"`) is dropped, while escaped HTML in `type="html"` stays as its markup text.
 - **Language maps.** A title written as a language map reads as its "en" value, else the value of its alphabetically first language, since OPDS.swift's decoded JSON objects have no order.
+- **Series positions** are read from numbers or numeric strings (Feedbooks writes `"position": "3"`), and written to JSON as numbers.
 - **Unparseable dates are nil**, not an error. A date without a time is midnight UTC.
 - **`OPDS::JSON` shadows `::JSON` inside the gem**, so the gem's code says `::JSON` for the standard library.
 
