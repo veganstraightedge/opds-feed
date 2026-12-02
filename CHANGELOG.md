@@ -21,3 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `OPDS::Contributor`: an author or another contributor's `name`, `sort_as`, `identifier`, `uri` and `role`
 - `OPDS::Subject`: what a publication is about: a `name`, `code` and `scheme`
 - `OPDS::Series`: a series a publication belongs to: a `name`, `position` and `uri`
+- `OPDS::Publication`: a publication's metadata, `links` and `images`, with `acquisition_links`, `page_stream_link`, `cover_link` and `thumbnail_link`
+- `OPDS::Group`: an OPDS 2.0 group's `title`, `number_of_items`, `links`, `navigation` and `publications`
+- `OPDS::FacetGroup`: a facet group's `title` and `links`, with its `active_link`
+- `OPDS::Feed`: a feed's metadata, `links`, `navigation`, `publications`, `groups`, `facet_groups` and pagination, with its `kind` and its links by relation, such as `next_link` and `search_link`
