@@ -51,6 +51,24 @@ RSpec.describe OPDS::JSON::FeedWriter do
                                    { 'href' => '/s{?query}', 'templated' => true }]
     end
 
+    it 'writes a link whose rels translate to the same short name with that one rel' do
+      feed   = OPDS::Feed.from_json fixture('opds2/test-catalog-publications.json')
+      sample = JSON.parse(write(feed))['publications'].find { it['metadata']['title'] == 'Sample' }
+
+      expect(sample['links'].first['rel']).to eq 'preview'
+    end
+
+    it 'sorts keys at every level, as OPDS.swift does, so both write the same JSON' do
+      feed        = OPDS::Feed.from_json fixture('opds2/test-catalog-home.json')
+      json        = JSON.parse write(feed)
+      publication = json['publications'].first
+
+      expect(json.keys).to eq %w[groups links metadata navigation publications]
+      expect(publication.keys).to eq %w[images links metadata]
+      expect(publication['metadata'].keys).to eq publication['metadata'].keys.sort
+      expect(publication['images'].first.keys).to eq %w[height href type width]
+    end
+
     it 'does not escape slashes' do
       expect(write(feed)).to include '"/comics.json"'
     end

@@ -36,6 +36,16 @@ module OPDS
         end
       end
 
+      # For writing: the value with every object's keys sorted, at every level, as OPDS.swift writes them,
+      # so both write the same JSON
+      def self.sorted value
+        case value
+        when Hash  then value.sort_by { |key, _| key.to_s }.to_h { |key, item| [key, sorted(item)] }
+        when Array then value.map { sorted it }
+        else            value
+        end
+      end
+
       # The href of an object's first link, such as a contributor's or a series'
       def self.first_href(object) = list(object['links']).first&.fetch('href', nil)
     end

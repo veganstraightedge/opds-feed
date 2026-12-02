@@ -6,9 +6,9 @@ module OPDS
         @feed = feed
       end
 
-      # The feed as pretty-printed JSON, without blank values. OPDS 2.0 feeds have no identifier, icon, authors or
-      # start index, so those aren't written.
-      def to_s = "#{::JSON.pretty_generate object}\n"
+      # The feed as pretty-printed JSON with sorted keys, without blank values. OPDS 2.0 feeds have no identifier,
+      # icon, authors or start index, so those aren't written.
+      def to_s = "#{::JSON.pretty_generate Values.sorted(object)}\n"
 
       private
 

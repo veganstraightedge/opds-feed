@@ -6,8 +6,12 @@ module OPDS
         @publication = publication
       end
 
-      # The publication as pretty-printed JSON
-      def to_s = "#{::JSON.pretty_generate PublicationObjectWriter.new(@publication).object}\n"
+      # The publication as pretty-printed JSON with sorted keys
+      def to_s
+        object = PublicationObjectWriter.new(@publication).object
+
+        "#{::JSON.pretty_generate Values.sorted(object)}\n"
+      end
     end
   end
 end
