@@ -40,6 +40,49 @@ RSpec.describe OPDS::Atom::FeedReader do
     end
   end
 
+  describe 'an acquisition feed' do
+    let(:feed)        { read 'opds1/cops-recent-additions.xml' }
+    let(:publication) { feed.publications.first }
+
+    it 'reads each entry with an acquisition link as a publication' do
+      expect(feed.kind).to eq :acquisition
+      expect(feed.navigation).to eq []
+      expect(feed.publications.size).to eq 14
+    end
+
+    it "reads a publication's metadata" do
+      expect(publication.identifier).to eq 'urn:uuid:d74fec58-06bc-4ba8-b8b4-24a91a58e6f9'
+      expect(publication.title).to eq "Alice's Adventures in Wonderland"
+      expect(publication.updated).to eq Time.utc(2026, 12, 2, 12, 25, 25)
+      expect(publication.authors).to eq [OPDS::Contributor.new(name: 'Lewis Carroll', uri: 'feed.php?page=3&id=3')]
+      expect(publication.language).to eq 'English'
+      expect(publication.subjects).to eq [OPDS::Subject.new(name: 'Fantasy', code: 'Fantasy'),
+                                          OPDS::Subject.new(name: 'Fiction', code: 'Fiction'),
+                                          OPDS::Subject.new(name: 'Juvenile', code: 'Juvenile')]
+    end
+
+    it 'reads dcterms:issued as when it was published, as given' do
+      expect(publication.published).to eq '1897-04-10'
+    end
+
+    it 'reads its content as text, whatever its type' do
+      expect(publication.content).to start_with "Alice's Adventures in Wonderland (1865) is a novel"
+      expect(publication.summary).to be_nil
+    end
+
+    it 'reads its images apart from its other links' do
+      expect(publication.images.map(&:rels)).to eq [[OPDS::Relation::IMAGE], [OPDS::Relation::THUMBNAIL]]
+      expect(publication.cover_link.href).to eq 'fetch.php?id=17'
+      expect(publication.thumbnail_link.href).to eq 'fetch.php?height=164&id=17'
+      expect(publication.links.map(&:title)).to eq ['MOBI', 'PDF', 'EPUB', 'Other books by Lewis Carroll']
+    end
+
+    it 'reads its acquisition links' do
+      expect(publication.acquisition_links.map(&:type)).to eq ['application/x-mobipocket-ebook', 'application/pdf',
+                                                               'application/epub+zip']
+    end
+  end
+
   describe 'what is not an Atom feed' do
     it 'raises a ParseError for XML that is not valid' do
       expect { described_class.new('<feed><title>').feed }.to raise_error OPDS::ParseError

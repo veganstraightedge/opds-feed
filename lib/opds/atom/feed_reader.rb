@@ -13,7 +13,8 @@ module OPDS
                  identifier: node.text_at('atom:id'),
                  links:,
                  navigation:,
-                 subtitle:   node.text_at('atom:subtitle'),
+                 publications:,
+                 subtitle:  node.text_at('atom:subtitle'),
                  updated:    Timestamp.parse(node.text_at('atom:updated'))
       end
 
@@ -46,6 +47,8 @@ module OPDS
       def entries = node.all('atom:entry').map { EntryReader.new it }
 
       def navigation = entries.reject(&:publication?).filter_map(&:navigation_link)
+
+      def publications = entries.select(&:publication?).map(&:publication)
     end
   end
 end
