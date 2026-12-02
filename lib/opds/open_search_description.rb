@@ -24,6 +24,9 @@ module OPDS
     # Reads an OpenSearch description. Raises ParseError when it isn't one.
     def self.from_xml(xml) = OpenSearch::DescriptionReader.new(xml).description
 
+    # The description as an OpenSearch 1.1 description document, pretty-printed UTF-8 XML
+    def to_xml = OpenSearch::DescriptionWriter.new(self).to_s
+
     # The first Url with exactly that type
     def url_for(type) = urls.find { it.type == type }
 

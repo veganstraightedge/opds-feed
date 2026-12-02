@@ -51,6 +51,7 @@ require_relative 'json/publication_writer'
 require_relative 'json/values'
 
 require_relative 'open_search/description_reader'
+require_relative 'open_search/description_writer'
 
 module OPDS
   # An OPDS catalog feed, read from or written to OPDS 1.2 (Atom) or OPDS 2.0 (JSON)

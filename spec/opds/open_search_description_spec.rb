@@ -59,6 +59,14 @@ RSpec.describe OPDS::OpenSearchDescription do
     end
   end
 
+  describe '#to_xml' do
+    it 'writes an OpenSearch description' do
+      description = described_class.from_xml fixture('opensearch/standard-ebooks.xml')
+
+      expect(described_class.from_xml(description.to_xml)).to eq description
+    end
+  end
+
   it 'is a hash of its attributes, and equals a description with the same ones' do
     description = described_class.new short_name: 'My catalog'
 
