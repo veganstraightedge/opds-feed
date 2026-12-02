@@ -18,6 +18,12 @@ RSpec.describe OPDS::Feed do
     end
   end
 
+  describe '.from_json' do
+    it 'reads an OPDS 2.0 JSON feed' do
+      expect(described_class.from_json(fixture('opds2/test-catalog-home.json')).title).to eq 'OPDS 2.0 Test Catalog'
+    end
+  end
+
   describe '#kind' do
     it 'is :acquisition with publications' do
       feed = described_class.new title: 'Recent', publications: [OPDS::Publication.new(title: 'Moby-Dick')]
