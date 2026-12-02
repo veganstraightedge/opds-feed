@@ -50,4 +50,8 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
   spec.bindir        = 'exe'
+
+  spec.add_dependency 'addressable', '~> 2.10'
+  spec.add_dependency 'bigdecimal', '~> 4.1'
+  spec.add_dependency 'nokogiri', '~> 1.19'
 end
