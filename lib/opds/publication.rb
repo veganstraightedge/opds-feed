@@ -51,6 +51,9 @@ module OPDS
     # Reads an OPDS 2.0 publication document. Raises ParseError when it isn't one.
     def self.from_json(json) = JSON::PublicationReader.new(json).publication
 
+    # The publication as an OPDS 1.2 entry document, pretty-printed UTF-8 XML
+    def to_atom = Atom::PublicationWriter.new(self).to_s
+
     def acquisition_links = links.select(&:acquisition?)
 
     # The first Page Streaming link

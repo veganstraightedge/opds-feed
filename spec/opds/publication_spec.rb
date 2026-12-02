@@ -28,6 +28,14 @@ RSpec.describe OPDS::Publication do
     end
   end
 
+  describe '#to_atom' do
+    it 'writes an OPDS 1.2 entry document' do
+      publication = described_class.from_atom fixture('opds1/spec-buy-entry.xml')
+
+      expect(described_class.from_atom(publication.to_atom)).to eq publication
+    end
+  end
+
   describe '#acquisition_links' do
     it 'is its acquisition links' do
       publication = described_class.new title: 'Fate GO MEMO 3', links: [alternate, download, stream]
