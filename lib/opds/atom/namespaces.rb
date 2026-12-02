@@ -27,5 +27,17 @@ module OPDS
       'schemaorg'  => SCHEMA_WITHOUT_SLASH,
       'thr'        => THR
     }.freeze
+
+    # The namespaces written on every feed and entry document's root element
+    DECLARATIONS = {
+      'xmlns'            => ATOM,
+      'xmlns:dcterms'    => DCTERMS,
+      'xmlns:opds'       => OPDS_CATALOG,
+      'xmlns:opensearch' => OPENSEARCH,
+      'xmlns:opf'        => OPF,
+      'xmlns:pse'        => PSE,
+      'xmlns:schema'     => SCHEMA,
+      'xmlns:thr'        => THR
+    }.freeze
   end
 end

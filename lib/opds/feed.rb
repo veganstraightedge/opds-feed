@@ -30,10 +30,14 @@ require_relative 'xml_document'
 
 require_relative 'atom/namespaces'
 require_relative 'atom/entry_reader'
+require_relative 'atom/entry_writer'
 require_relative 'atom/feed_reader'
+require_relative 'atom/feed_writer'
 require_relative 'atom/link_reader'
+require_relative 'atom/link_writer'
 require_relative 'atom/node'
 require_relative 'atom/publication_reader'
+require_relative 'atom/publication_writer'
 
 require_relative 'json/document'
 require_relative 'json/feed_reader'
@@ -105,6 +109,9 @@ module OPDS
       else raise ParseError, 'The document is neither XML nor JSON'
       end
     end
+
+    # The feed as an OPDS 1.2 Atom feed, pretty-printed UTF-8 XML
+    def to_atom = Atom::FeedWriter.new(self).to_s
 
     # :acquisition when it has publications, else :navigation
     def kind = publications.empty? ? :navigation : :acquisition
