@@ -1,0 +1,15 @@
+module OPDS
+  # Cleans up text read from feeds
+  module Text
+    # Matches Unicode whitespace at either end, such as a no-break space, as OPDS.swift trims it
+    SURROUNDING_WHITESPACE = /\A[[:space:]]+|[[:space:]]+\z/
+
+    # The text without its surrounding whitespace, or nil when that leaves nothing
+    def self.present text
+      return unless text.is_a? String
+
+      stripped = text.gsub SURROUNDING_WHITESPACE, ''
+      stripped unless stripped.empty?
+    end
+  end
+end

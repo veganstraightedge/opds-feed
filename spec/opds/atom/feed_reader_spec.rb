@@ -120,6 +120,14 @@ RSpec.describe OPDS::Atom::FeedReader do
       )
     end
 
+    it 'reads text without its surrounding whitespace' do
+      summaries = feed.publications.select { it.title.start_with? 'Jules Verne' }.map(&:summary)
+
+      expect(summaries).to include start_with('This volume is a fresh examination')
+      expect(summaries).to include start_with('Jules Verne was the prophet')
+      expect(summaries.compact).to eq summaries.compact.map(&:strip)
+    end
+
     it 'reads an entry without an acquisition link as a navigation link, even with an alternate entry link' do
       expect(feed.publications.size).to eq 17
       expect(feed.navigation.size).to eq 33

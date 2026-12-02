@@ -1,6 +1,7 @@
 module OPDS
   module Atom
-    # An XML element, read with the prefixes in NAMESPACES. Blank text and attributes read as nil.
+    # An XML element, read with the prefixes in NAMESPACES. Text and attributes are read without their surrounding
+    # whitespace, and blank ones as nil.
     class Node
       attr_reader :element
 
@@ -28,7 +29,7 @@ module OPDS
 
       private
 
-      def present(text) = text.nil? || text.strip.empty? ? nil : text
+      def present(text) = Text.present(text)
     end
   end
 end

@@ -25,6 +25,7 @@ require_relative 'publication'
 require_relative 'relation'
 require_relative 'series'
 require_relative 'subject'
+require_relative 'text'
 require_relative 'timestamp'
 require_relative 'xml_document'
 

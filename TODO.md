@@ -20,6 +20,7 @@
 - **Atom categories without a code are written with the name as the term**, so they're read back with that code.
 - **JSON keys are written in a reading order, not sorted** (OPDS.swift sorts them), and one rel, author, subject or series is written as a single value, several as an array. A price's value is written as a JSON number.
 - **OpenSearch `Query` elements and `SyndicationRight` are ignored.** A description without a `ShortName` raises `OPDS::ParseError`.
+- **Text is trimmed.** Every text value read, in either format, has its surrounding whitespace removed (Unicode whitespace, such as a no-break space, as OPDS.swift does), and whitespace-only values are blank. HTML and XHTML content is read as its text content: markup inside `type="xhtml"` (or COPS' unescaped `type="text/html"`) is dropped, while escaped HTML in `type="html"` stays as its markup text.
 - **Unparseable dates are nil**, not an error. A date without a time is midnight UTC.
 - **`OPDS::JSON` shadows `::JSON` inside the gem**, so the gem's code says `::JSON` for the standard library.
 

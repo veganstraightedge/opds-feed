@@ -12,7 +12,7 @@ module OPDS
       def link
         rels = Values.list object['rel']
 
-        Link.new href:                  object['href'].to_s,
+        Link.new href:                  Values.text(object['href']).to_s,
                  active_facet:          @facet && rels.include?('self'),
                  count:                 Values.integer(properties['numberOfItems']),
                  height:                Values.integer(object['height']),
@@ -22,7 +22,7 @@ module OPDS
                  rels:,
                  templated:             object['templated'] == true,
                  title:                 Values.localized(object['title']),
-                 type:                  object['type'],
+                 type:                  Values.text(object['type']),
                  width:                 Values.integer(object['width'])
       end
 
@@ -43,7 +43,7 @@ module OPDS
       end
 
       def indirect_acquisition indirect
-        IndirectAcquisition.new type:     indirect['type'].to_s,
+        IndirectAcquisition.new type:     Values.text(indirect['type']).to_s,
                                 children: Values.list(indirect['child']).map { indirect_acquisition it }
       end
 

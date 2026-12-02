@@ -53,7 +53,7 @@ module OPDS
         return unless name
 
         Contributor.new name:,
-                        identifier: contributor['identifier'],
+                        identifier: text(contributor['identifier']),
                         role:       text(Values.list(contributor['role']).first) || role,
                         sort_as:    text(contributor['sortAs']),
                         uri:        Values.first_href(contributor)
@@ -78,7 +78,7 @@ module OPDS
         name = text subject['name']
         return unless name
 
-        Subject.new name:, code: subject['code'], scheme: subject['scheme']
+        Subject.new name:, code: text(subject['code']), scheme: text(subject['scheme'])
       end
 
       def series

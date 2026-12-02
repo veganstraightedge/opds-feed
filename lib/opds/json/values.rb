@@ -11,12 +11,16 @@ module OPDS
         end
       end
 
-      # A string, or a language map's English value (else its first), or nil when it's blank
+      # A string, or a language map's English value (else its first), without its surrounding whitespace,
+      # or nil when it's blank
       def self.localized value
         text = value.is_a?(Hash) ? value.fetch('en') { value.values.first } : value
 
-        text if text.is_a?(String) && !text.strip.empty?
+        Text.present text
       end
+
+      # A string without its surrounding whitespace, or nil when it's blank or not a string
+      def self.text(value) = Text.present(value)
 
       # The value when it's an integer, else nil
       def self.integer value
